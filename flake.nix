@@ -71,7 +71,7 @@
         let
           pkgs = nixpkgs.legacyPackages.${system};
           pythonSet = pythonSets.${system}.overrideScope editableOverlay;
-          virtualenv = pythonSet.mkVirtualEnv pname  workspace.deps.all;
+          virtualenv = pythonSet.mkVirtualEnv "${pname}-env" workspace.deps.all;
         in
         {
           default = pkgs.mkShell {
@@ -87,6 +87,7 @@
             shellHook = ''
               unset PYTHONPATH
               export REPO_ROOT=$(git rev-parse --show-toplevel)
+              . ${virtualenv}/bin/activate 
             '';
           };
         }
@@ -94,7 +95,7 @@
 
       packages = forAllSystems (system: {
         default =
-          pythonSets.${system}.mkVirtualEnv pname workspace.deps.default;
+          pythonSets.${system}.mkVirtualEnv "${pname}-env" workspace.deps.default;
       });
     };
 }
