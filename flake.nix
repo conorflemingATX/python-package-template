@@ -93,9 +93,17 @@
         }
       );
 
-      packages = forAllSystems (system: {
-        default =
-          pythonSets.${system}.mkVirtualEnv "${pname}-env" workspace.deps.default;
-      });
+      packages = forAllSystems (system:
+        let
+          pythonSet = pythonSets.${system};
+          pkgs = nixpkgs.legacyPackages.${system};
+          inherit (pkgs.callPackage pyproject-nix.build.util { }) mkApplication;
+        in
+          {
+            default = mkApplication {
+              venv = pythonSets.${system}.mkVirtualEnv "${pname}-env" workspace.deps.default;
+              package = pythonSet.${pname};
+            };
+          });
     };
 }
