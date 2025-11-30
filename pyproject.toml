@@ -12,3 +12,12 @@ hello = "python_package_template.hello:main"
 [build-system]
 requires = [ "flit-core" ]
 build-backend = "flit_core.buildapi"
+
+[dependency-groups]
+dev = [
+    "flake8>=7.3.0",
+    "pylsp-mypy>=0.7.0",
+    "pytest>=9.0.1",
+    "python-lsp-black>=2.0.0",
+    "python-lsp-server>=1.13.2",
+]

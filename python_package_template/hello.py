@@ -1,5 +1,5 @@
 def main():
-    print("Hello from python-package-template!")
+    print("Hello from python-package-template!!")
 
 
 if __name__ == "__main__":
